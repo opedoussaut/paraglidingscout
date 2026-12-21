@@ -35,3 +35,11 @@ Les pictogrammes de parapente sont sélectionnables à la souris ou au clavier ;
 ## Vercel
 
 Site statique : framework « Other », racine du dépôt, répertoire de sortie `dist`, sans installation ni compilation. Aucune clé d'API à renseigner pour le fonctionnement actuel en usage personnel.
+
+## Marche & vol
+
+- En mode marche et vol, le masque des terrains conventionnés est désactivé ; les autres modes gardent le comportement initial. Les statuts et restrictions restent à vérifier.
+- Carte « Vols Rando en Parapente dans les Pyrénées », export KML fourni et republication autorisée le 21/12/2026 : 209 coordonnées distinctes, 211 accès conservés. Une paire de coordonnées peut représenter plusieurs approches. Le calque principal est seul utilisé, les couches thématiques répétant les données. Orientations, dénivelés, parkings et topos restent des déclarations de la source, non vérifiées. `scripts/import-hike-catalog.py` reproduit le catalogue à partir de l'export.
+- La carte Marche et Vol JL est liée ; son export reste nécessaire pour son intégration.
+- Import KML/KMZ personnel facultatif : stockage local, candidats non vérifiés, ne republie aucun fichier.
+- Neige et avalanche : liens vers Bivouak et bulletins officiels Météo-France, SLF et AEMET. Aucun risque régional ou local n'est calculé ; l'analyse météorologique de marche et vol ne produit pas de statut favorable lorsque le danger n'est pas évalué. Le bulletin officiel, le terrain et l'itinéraire entier doivent être examinés.

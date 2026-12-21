@@ -529,8 +529,8 @@ const messages = {
     "Estado o convenio no confirmados. Esta zona queda excluida de las oportunidades recomendadas."
   ],
   "Vent favorable non renseigné": [
-    "Favourable wind not specified",
-    "Viento favorable sin especificar"
+    "Favourable wind sector not specified",
+    "Orientación de viento favorable no indicada"
   ],
   "Ajouter ou retirer des favoris": [
     "Add or remove from favourites",
@@ -1384,10 +1384,6 @@ const messages = {
     "Calculation unavailable: ",
     "Cálculo no disponible: "
   ],
-  "</div><section class=\"method\"><h3>Comment l’analyse fonctionne</h3><ul><li>Les terrains sont filtrés selon leur fonction parapente, statut, convention, région et altitude. La base FFVL n’est pas exhaustive pour les sommets sauvages.</li><li>Les périmètres routiers de l’IGN sont des zones estimées sur le réseau BD TOPO, hors trafic en temps réel ; l’inclusion est évaluée aux coordonnées FFVL du décollage, pas au parking. Le rayon géographique est calculé à vol d’oiseau. Aucune adresse favorite n’est enregistrée sur le serveur.</li><li>L’analyse nationale se fait par lots représentatifs des régions (48 terrains par défaut). Le nombre de terrains réellement évalués est affiché ; on peut continuer avec le lot suivant. Ce n’est pas une analyse exhaustive implicite.</li><li>Une heure est présélectionnée si les données requises sont disponibles et dans les seuils personnalisés : secteur de vent, vent et rafales, pluie, visibilité. Deux heures consécutives sont exigées. Les consignes locales ou l’absence de convention dégradent le résultat.</li><li>En marche et vol, seuls les accès documentés sont listés et l’enneigement modélisé est évalué. Un accès indiqué par rapport au parking ne constitue pas un itinéraire complet depuis le bas.</li><li>En cross, rayonnement solaire et hauteur de couche limite sont de simples indices de convection, pas des estimations certifiées de thermiques, de plafonds ou de kilomètres de vol.</li><li>Les prévisions horaires sont des données de grille, non des mesures au décollage. L’accord multi-modèle est évalué sur demande ; les échéances lointaines demeurent incertaines. Aucun seuil ne garantit un vol sûr.</li><li>Les données météo sont issues d’Open-Meteo (CC BY 4.0). Le catalogue et les balises sont issus de la FFVL (Licence Ouverte 2.0). Fond de carte © contributeurs OpenStreetMap (ODbL).</li></ul></section>": [
-    "</div><section class=\"method\"><h3>How the analysis works</h3><ul><li>Sites are filtered by paragliding use, status, agreement, region and elevation. The FFVL database does not include every informal mountain takeoff.</li><li>IGN road areas are estimates on the BD TOPO network without live traffic; inclusion uses FFVL takeoff coordinates, not parking. Geographic radius is straight-line distance. No favourite address is saved on the server.</li><li>National analysis uses regionally representative batches (48 sites by default). The actual number assessed is shown; the next batch can be analysed. This does not imply exhaustive analysis.</li><li>An hour is shortlisted when required data are available and within custom thresholds: wind sector, mean wind and gusts, rain and visibility. Two consecutive hours are required. Local guidance or a missing agreement downgrades the result.</li><li>For hike & fly, only documented access is listed and modelled snow is assessed. A walk from parking does not constitute a complete route from the valley.</li><li>For cross-country, solar radiation and boundary-layer height are only convection indicators, not certified estimates of thermals, ceilings or flight distances.</li><li>Hourly forecasts are gridded data, not takeoff measurements. Model agreement is assessed on demand; long-range forecasts remain uncertain. No threshold guarantees a safe flight.</li><li>Weather data are from Open-Meteo (CC BY 4.0). Catalogue and stations are from FFVL (Open Licence 2.0). Basemap © OpenStreetMap contributors (ODbL).</li></ul></section>",
-    "</div><section class=\"method\"><h3>Cómo funciona el análisis</h3><ul><li>Las zonas se filtran por uso de parapente, estado, convenio, región y altitud. La base FFVL no es exhaustiva para despegues de montaña no registrados.</li><li>Los perímetros viales IGN son estimaciones sobre la red BD TOPO, sin tráfico en tiempo real; la inclusión usa las coordenadas FFVL del despegue, no del aparcamiento. El radio geográfico se calcula en línea recta. Ninguna dirección favorita se guarda en el servidor.</li><li>El análisis nacional se realiza por lotes representativos de las regiones (48 zonas por defecto). Se muestra el número real evaluado; se puede continuar con el siguiente lote. No implica un análisis exhaustivo.</li><li>Una hora se preselecciona si los datos requeridos están disponibles y dentro de los umbrales: sector de viento, viento y rachas, lluvia y visibilidad. Se exigen dos horas consecutivas. Las instrucciones locales o la ausencia de convenio degradan el resultado.</li><li>En hike & fly solo se muestran accesos documentados y se evalúa la nieve modelizada. Un acceso desde el aparcamiento no constituye una ruta completa desde el valle.</li><li>En distancia, la radiación solar y la altura de la capa límite son solo indicadores de convección, no estimaciones certificadas de térmicas, techos o kilómetros de vuelo.</li><li>Las previsiones horarias son datos de malla, no mediciones en el despegue. El acuerdo multimodelo se evalúa bajo demanda; las previsiones lejanas siguen siendo inciertas. Ningún umbral garantiza un vuelo seguro.</li><li>Datos meteorológicos de Open-Meteo (CC BY 4.0). Catálogo y estaciones de FFVL (Licencia Abierta 2.0). Mapa base © colaboradores de OpenStreetMap (ODbL).</li></ul></section>"
-  ],
   "Impossible de charger le catalogue : ": [
     "Unable to load catalogue: ",
     "No se pudo cargar el catálogo: "
@@ -1415,6 +1411,258 @@ const messages = {
   "\" target=\"_blank\" rel=\"noopener\">Consulter la source</a></article>": [
     "\" target=\"_blank\" rel=\"noopener\">View source</a></article>",
     "\" target=\"_blank\" rel=\"noopener\">Consultar fuente</a></article>"
+  ],
+  "</div><section class=\"method\"><h3>Comment l’analyse fonctionne</h3><ul><li>Les terrains sont filtrés selon leur fonction parapente, région et altitude ; le masque conventionné est désactivé en marche et vol. La base FFVL n’est pas exhaustive pour les sommets sauvages.</li><li>Les périmètres routiers de l’IGN sont des zones estimées sur le réseau BD TOPO, hors trafic en temps réel ; l’inclusion est évaluée aux coordonnées FFVL du décollage, pas au parking. Le rayon géographique est calculé à vol d’oiseau. Aucune adresse favorite n’est enregistrée sur le serveur.</li><li>L’analyse nationale se fait par lots représentatifs des régions (48 terrains par défaut). Le nombre de terrains réellement évalués est affiché ; on peut continuer avec le lot suivant. Ce n’est pas une analyse exhaustive implicite.</li><li>Une heure est présélectionnée si les données requises sont disponibles et dans les seuils personnalisés : secteur de vent, vent et rafales, pluie, visibilité. Deux heures consécutives sont exigées. Les consignes locales ou l’absence de convention dégradent le résultat.</li><li>En marche et vol, les accès documentés et les candidats importés sont affichés, même sans convention FFVL. L’enneigement modélisé ne constitue pas une estimation du danger d’avalanche. Consulte le bulletin du massif et vérifie tout l’itinéraire. Un accès depuis le parking ne constitue pas un itinéraire complet depuis le bas.</li><li>En cross, rayonnement solaire et hauteur de couche limite sont de simples indices de convection, pas des estimations certifiées de thermiques, de plafonds ou de kilomètres de vol.</li><li>Les prévisions horaires sont des données de grille, non des mesures au décollage. L’accord multi-modèle est évalué sur demande ; les échéances lointaines demeurent incertaines. Aucun seuil ne garantit un vol sûr.</li><li>Les données météo sont issues d’Open-Meteo (CC BY 4.0). Le catalogue et les balises sont issus de la FFVL (Licence Ouverte 2.0). Fond de carte © contributeurs OpenStreetMap (ODbL).</li></ul></section>": [
+    "</div><section class=\"method\"><h3>How the analysis works</h3><ul><li>Sites are filtered by paragliding use, region and altitude; the convention-only filter is disabled for hike & fly. The FFVL database is not exhaustive for wild summits.</li><li>IGN road areas are estimates on the BD TOPO network without live traffic; inclusion uses FFVL takeoff coordinates, not parking. Geographic radius is straight-line distance. No favourite address is saved on the server.</li><li>National analysis uses regionally representative batches (48 sites by default). The actual number assessed is shown; the next batch can be analysed. This does not imply exhaustive analysis.</li><li>An hour is shortlisted when required data are available and within custom thresholds: wind sector, mean wind and gusts, rain and visibility. Two consecutive hours are required. Local guidance or a missing agreement downgrades the result.</li><li>For hike & fly, documented approaches and imported candidates are displayed, including non-conventioned sites. Modelled snow depth is not an avalanche danger assessment. Consult the massif bulletin and check the whole route. A walk from the car park is not a complete approach from the valley.</li><li>For cross-country, solar radiation and boundary-layer height are only convection indicators, not certified estimates of thermals, ceilings or flight distances.</li><li>Hourly forecasts are gridded data, not takeoff measurements. Model agreement is assessed on demand; long-range forecasts remain uncertain. No threshold guarantees a safe flight.</li><li>Weather data are from Open-Meteo (CC BY 4.0). Catalogue and stations are from FFVL (Open Licence 2.0). Basemap © OpenStreetMap contributors (ODbL).</li></ul></section>",
+    "</div><section class=\"method\"><h3>Cómo funciona el análisis</h3><ul><li>Los sitios se filtran por uso de parapente, región y altitud; el filtro de convenio se desactiva en hike & fly. La base FFVL no es exhaustiva para cimas sin equipar.</li><li>Los perímetros viales IGN son estimaciones sobre la red BD TOPO, sin tráfico en tiempo real; la inclusión usa las coordenadas FFVL del despegue, no del aparcamiento. El radio geográfico se calcula en línea recta. Ninguna dirección favorita se guarda en el servidor.</li><li>El análisis nacional se realiza por lotes representativos de las regiones (48 zonas por defecto). Se muestra el número real evaluado; se puede continuar con el siguiente lote. No implica un análisis exhaustivo.</li><li>Una hora se preselecciona si los datos requeridos están disponibles y dentro de los umbrales: sector de viento, viento y rachas, lluvia y visibilidad. Se exigen dos horas consecutivas. Las instrucciones locales o la ausencia de convenio degradan el resultado.</li><li>En hike & fly se muestran los accesos documentados y los puntos importados, incluso sin convenio FFVL. La nieve modelizada no estima el peligro de aludes. Consulta el boletín del macizo y comprueba todo el itinerario. El acceso desde el aparcamiento no es una ruta completa desde el valle.</li><li>En distancia, la radiación solar y la altura de la capa límite son solo indicadores de convección, no estimaciones certificadas de térmicas, techos o kilómetros de vuelo.</li><li>Las previsiones horarias son datos de malla, no mediciones en el despegue. El acuerdo multimodelo se evalúa bajo demanda; las previsiones lejanas siguen siendo inciertas. Ningún umbral garantiza un vuelo seguro.</li><li>Datos meteorológicos de Open-Meteo (CC BY 4.0). Catálogo y estaciones de FFVL (Licencia Abierta 2.0). Mapa base © colaboradores de OpenStreetMap (ODbL).</li></ul></section>"
+  ],
+  "Accueil": [
+    "Home",
+    "Inicio"
+  ],
+  "De la montagne à l’horizon.": [
+    "From mountain to horizon.",
+    "De la montaña al horizonte."
+  ],
+  "Choisis ta façon de voler et prépare ton prochain créneau.": [
+    "Choose how you fly and plan your next window.",
+    "Elige cómo volar y prepara tu próxima salida."
+  ],
+  "Choisir une activité": [
+    "Choose an activity",
+    "Elegir una actividad"
+  ],
+  "Le plaisir du vol local.": [
+    "The joy of local flying.",
+    "El placer del vuelo local."
+  ],
+  "Compare l’orientation du vent et l’aérologie des décollages.": [
+    "Compare wind direction and local conditions at takeoffs.",
+    "Compara la dirección del viento y la aerología de los despegues."
+  ],
+  "Explorer les sites": [
+    "Explore sites",
+    "Explorar sitios"
+  ],
+  "À pied vers le ciel.": [
+    "On foot, into the sky.",
+    "A pie hacia el cielo."
+  ],
+  "Découvre les sommets et les accès de vol-rando.": [
+    "Discover summits and hike & fly approaches.",
+    "Descubre cimas y accesos de hike & fly."
+  ],
+  "Explorer le vol-rando": [
+    "Explore hike & fly",
+    "Explorar hike & fly"
+  ],
+  "Plus loin, plus haut.": [
+    "Further, higher.",
+    "Más lejos, más alto."
+  ],
+  "Étudie les indices de convection et la météo le long d’un parcours.": [
+    "Review convection indicators and weather along a route.",
+    "Consulta los indicadores de convección y el tiempo a lo largo de una ruta."
+  ],
+  "Préparer un cross": [
+    "Plan a cross-country flight",
+    "Preparar un vuelo de distancia"
+  ],
+  "Outil de préparation uniquement. Aucun indicateur ne constitue une autorisation de vol.": [
+    "Planning tool only. No indicator constitutes permission to fly.",
+    "Solo para planificación. Ningún indicador constituye una autorización de vuelo."
+  ],
+  "Décollages de vol-rando": [
+    "Hike & fly takeoffs",
+    "Despegues de hike & fly"
+  ],
+  "Afficher les sites avec accès pédestre documenté, même sans convention FFVL. Les points importés sont des candidats non vérifiés.": [
+    "Show sites with documented walking access, even without an FFVL convention. Imported points are unverified candidates.",
+    "Mostrar sitios con acceso a pie documentado, incluso sin convenio FFVL. Los puntos importados son candidatos no verificados."
+  ],
+  "Carte Vols Rando Pyrénées ↗": [
+    "Pyrenees hike & fly map ↗",
+    "Mapa hike & fly Pirineos ↗"
+  ],
+  "Carte Marche et Vol JL ↗": [
+    "JL hike & fly map ↗",
+    "Mapa hike & fly JL ↗"
+  ],
+  "Importer KML / KMZ": [
+    "Import KML / KMZ",
+    "Importar KML / KMZ"
+  ],
+  "Retirer mes sites importés": [
+    "Remove my imported sites",
+    "Quitar mis sitios importados"
+  ],
+  "Importe un fichier de décollages depuis une carte dont tu es autorisé à utiliser les données. Le fichier reste dans ce navigateur.": [
+    "Import a takeoff file from a map you are authorised to use. The file stays in this browser.",
+    "Importa un archivo de despegues de un mapa que tienes autorización para utilizar. El archivo permanece en este navegador."
+  ],
+  "Carte Pyrénées intégrée : 209 coordonnées, 211 accès. Carte Marche et Vol JL : export en attente.": [
+    "Pyrenees map integrated: 209 coordinates, 211 approaches. JL hike & fly map: export pending.",
+    "Mapa de Pirineos integrado: 209 coordenadas, 211 accesos. Mapa hike & fly JL: exportación pendiente."
+  ],
+  "Import personnel": [
+    "Personal import",
+    "Importación personal"
+  ],
+  "Tous les sites": [
+    "All sites",
+    "Todos los sitios"
+  ],
+  "Mes sites importés": [
+    "My imported sites",
+    "Mis sitios importados"
+  ],
+  " importés (privés)": [
+    " imported (private)",
+    " importados (privados)"
+  ],
+  " points Vols Rando Pyrénées": [
+    " Pyrenees hike & fly points",
+    " puntos hike & fly Pirineos"
+  ],
+  "Vols Rando Pyrénées": [
+    "Pyrenees hike & fly",
+    "Hike & fly Pirineos"
+  ],
+  "points personnels importés.": [
+    "personal points imported.",
+    "puntos personales importados."
+  ],
+  "près d’un décollage FFVL (≤ 30 m, comparaison indicative).": [
+    "near an FFVL takeoff (≤ 30 m, indicative comparison).",
+    "cerca de un despegue FFVL (≤ 30 m, comparación orientativa)."
+  ],
+  "Import effectué localement.": [
+    "Imported locally.",
+    "Importación local realizada."
+  ],
+  "Import disponible pour cette session seulement.": [
+    "Import available for this session only.",
+    "Importación disponible solo en esta sesión."
+  ],
+  "Fichier trop volumineux (10 Mo maximum).": [
+    "File too large (10 MB maximum).",
+    "Archivo demasiado grande (10 MB máximo)."
+  ],
+  "Fichier KML invalide.": [
+    "Invalid KML file.",
+    "Archivo KML no válido."
+  ],
+  "Archive KMZ invalide ou non prise en charge.": [
+    "Invalid or unsupported KMZ archive.",
+    "Archivo KMZ no válido o no compatible."
+  ],
+  "Trop de points (5 000 maximum).": [
+    "Too many points (5,000 maximum).",
+    "Demasiados puntos (5.000 máximo)."
+  ],
+  "Aucun point nommé dans ce fichier.": [
+    "No named points in this file.",
+    "No hay puntos con nombre en este archivo."
+  ],
+  "Impossible de lire ce fichier.": [
+    "Unable to read this file.",
+    "No se puede leer este archivo."
+  ],
+  "Sites importés retirés.": [
+    "Imported sites removed.",
+    "Sitios importados eliminados."
+  ],
+  "Décollage candidat importé · non vérifié": [
+    "Imported candidate takeoff · unverified",
+    "Despegue candidato importado · no verificado"
+  ],
+  "Source externe non officielle. Vérifie l’accès, les restrictions, le secteur de vent, l’atterrissage et l’accord local avant toute décision de vol.": [
+    "Unofficial external source. Check access, restrictions, wind sector, landing and local permission before any decision to fly.",
+    "Fuente externa no oficial. Comprueba el acceso, las restricciones, la orientación del viento, el aterrizaje y el permiso local antes de decidir volar."
+  ],
+  "Fichier personnel : ": [
+    "Personal file: ",
+    "Archivo personal: "
+  ],
+  "Neige & risque d’avalanche": [
+    "Snow & avalanche danger",
+    "Nieve y peligro de aludes"
+  ],
+  "Risque d’avalanche non évalué": [
+    "Avalanche danger not assessed",
+    "Peligro de aludes no evaluado"
+  ],
+  "Météo à examiner": [
+    "Weather to review",
+    "Meteorología por revisar"
+  ],
+  "Consulte le bulletin du massif pour la date de ta sortie et vérifie l’exposition, l’altitude et la pente de tout l’itinéraire. La neige modélisée au décollage ne permet pas de déduire le danger d’avalanche. Une météo favorable ne valide pas l’accès.": [
+    "Check the regional bulletin for your outing date and assess aspect, elevation and slope along the entire route. Modelled snow at takeoff does not establish avalanche danger. Favourable weather does not validate the approach.",
+    "Consulta el boletín del macizo para la fecha de tu salida y comprueba la orientación, altitud y pendiente de todo el itinerario. La nieve modelizada en el despegue no determina el peligro de aludes. El buen tiempo no valida el acceso."
+  ],
+  "Vérifie le bulletin du massif, valable le jour choisi, et tout l’itinéraire pédestre.": [
+    "Check the regional bulletin valid for your chosen day and assess the entire walking route.",
+    "Consulta el boletín del macizo válido para el día elegido y comprueba todo el itinerario a pie."
+  ],
+  "Bivouak · carte des massifs": [
+    "Bivouak · regional map",
+    "Bivouak · mapa de macizos"
+  ],
+  "France · BERA Météo-France": [
+    "France · Météo-France bulletin",
+    "Francia · boletín Météo-France"
+  ],
+  "Suisse · SLF": [
+    "Switzerland · SLF",
+    "Suiza · SLF"
+  ],
+  "Espagne · AEMET": [
+    "Spain · AEMET",
+    "España · AEMET"
+  ],
+  "Carte externe": [
+    "External map",
+    "Mapa externo"
+  ],
+  "Carte de décollages partagée par son utilisateur. Coordonnées non intégrées ; export KML / KMZ nécessaire.": [
+    "Takeoff map shared by its user. Coordinates not integrated; KML / KMZ export required.",
+    "Mapa de despegues compartido por su usuario. Coordenadas no integradas; se necesita exportar KML / KMZ."
+  ],
+  "Bulletin externe": [
+    "External bulletin",
+    "Boletín externo"
+  ],
+  "Vérification du danger d’avalanche par massif et date. Aucun niveau n’est calculé dans Scout.": [
+    "Check avalanche danger by region and date. Scout does not calculate a danger level.",
+    "Comprueba el peligro de aludes por macizo y fecha. Scout no calcula un nivel de peligro."
+  ],
+  "Catalogue partagé avec autorisation : 209 coordonnées de décollage et 211 accès, non vérifiés. Calques thématiques dédupliqués.": [
+    "Authorised shared catalogue: 209 takeoff coordinates and 211 approaches, unverified. Thematic layers deduplicated.",
+    "Catálogo compartido con autorización: 209 coordenadas de despegue y 211 accesos, sin verificar. Capas temáticas deduplicadas."
+  ],
+  "Accès de vol-rando (source)": [
+    "Hike & fly approaches (source)",
+    "Accesos hike & fly (fuente)"
+  ],
+  "Orientation déclarée :": [
+    "Declared wind sector:",
+    "Orientación declarada:"
+  ],
+  "Dénivelé de marche :": [
+    "Walking elevation gain:",
+    "Desnivel de marcha:"
+  ],
+  "Rotation en voiture :": [
+    "Car shuttle:",
+    "Combinación de coches:"
+  ],
+  "Parking": [
+    "Parking",
+    "Aparcamiento"
+  ],
+  "Topo": [
+    "Route description",
+    "Descripción de ruta"
   ]
 };
 
