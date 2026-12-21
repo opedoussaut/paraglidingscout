@@ -25,3 +25,13 @@ Tests : `node --test *.test.mjs`
 - Analyse par lots ; les seuils personnalisables ne sont pas des limites de sécurité. Ni autorisation de vol, ni validation d'espaces aériens, ni prévision garantie de thermiques, ni itinéraire pédestre réglementaire. Vérifier conditions sur place et sources officielles.
 
 La branche `aerofrance-original` conserve le code original à l'identique. La configuration `.openai/hosting.json` correspond au Site ChatGPT.
+
+## Langues et carte
+
+L'interface, les critères, les résultats météo et la méthode sont disponibles en français, anglais et espagnol. Sélectionner la voile aux couleurs de la langue dans l'en-tête (ou `?lang=fr`, `?lang=en`, `?lang=es`) ; la langue est mémorisée dans le navigateur. Un changement de langue recharge la page ; les favoris restent disponibles. Les dénominations locales et les textes officiels FFVL restent dans la langue source. Le catalogue reste limité à la France.
+
+Les pictogrammes de parapente sont sélectionnables à la souris ou au clavier ; leur couleur représente le statut de présélection. Une sélection affiche le détail du décollage et met son marqueur en évidence.
+
+## Vercel
+
+Site statique : framework « Other », racine du dépôt, répertoire de sortie `dist`, sans installation ni compilation. Aucune clé d'API à renseigner pour le fonctionnement actuel en usage personnel.

@@ -1,5 +1,6 @@
+import {locale,language} from './i18n.mjs';
 export const DIRS=['N','NE','E','SE','S','SO','O','NO'];
-export const cardinal=v=>Number.isFinite(v)?['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'][Math.round(v/22.5)%16]:'?';
+export const cardinal=v=>Number.isFinite(v)?(language==='en'?['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW']:['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSO','SO','OSO','O','ONO','NO','NNO'])[Math.round(v/22.5)%16]:'?';
 export const circularDistance=(a,b)=>Math.abs(((a-b+540)%360)-180);
 const valid=x=>typeof x==='number'&&Number.isFinite(x);
 export const distance=(a,b)=>{const r=Math.PI/180,dl=(b.latitude-a.latitude)*r,dg=(b.longitude-a.longitude)*r; const h=Math.sin(dl/2)**2+Math.cos(a.latitude*r)*Math.cos(b.latitude*r)*Math.sin(dg/2)**2;return 6371*2*Math.asin(Math.min(1,Math.sqrt(h)))};
@@ -10,7 +11,7 @@ export const conventions=new Set(['convention_ffvl','convention_usage','conventi
 export const isActive=s=>s.status==='actif'&&conventions.has(s.convention_type);
 export const hikeKnown=s=>Boolean(s.hike_and_fly_description)||Number(s.walking_time_from_parking_minutes)>5||s.walkVerified===true;
 export const windOK=(s,dir)=>{if(!valid(dir)||typeof s.wind_orientations_ok!=='string')return null;const allowed=s.wind_orientations_ok.split(/[;\s-]+/).filter(d=>DIRS.includes(d));const denied=String(s.wind_orientations_nok||'').split(/[;\s-]+/).filter(d=>DIRS.includes(d));if(!allowed.length)return null;const nearest=DIRS[Math.round(dir/45)%8];return allowed.includes(nearest)&&!denied.includes(nearest)};
-export const fmt=(n,d=0)=>valid(n)?Number(n.toFixed(d)).toLocaleString('fr-FR'):'—';
+export const fmt=(n,d=0)=>valid(n)?Number(n.toFixed(d)).toLocaleString(locale):'—';
 export const dateAdd=(d,n)=>{let x=new Date(d+'T12:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
 export function sampleByRegion(sites,n){const bucket={};sites.forEach(s=>{(bucket[region(s)]??=[]).push(s)});const out=[];for(const k of Object.keys(bucket))bucket[k].sort((a,b)=>a.suid-b.suid);let i=0;while(out.length<n&&Object.values(bucket).some(a=>i<a.length)){for(const a of Object.values(bucket)){if(i<a.length&&out.length<n){const index=(i*17)%a.length;const v=a[index];if(!out.some(x=>x.suid===v.suid))out.push(v);else{const next=a.find(x=>!out.some(y=>y.suid===x.suid));if(next)out.push(next)}}}i++}return out}
 export const CORE=['temperature_2m','precipitation','cloud_cover','cloud_cover_low','visibility','wind_speed_10m','wind_direction_10m','wind_gusts_10m','snow_depth','cape','boundary_layer_height','shortwave_radiation','wind_speed_850hPa','wind_direction_850hPa','freezing_level_height'];
