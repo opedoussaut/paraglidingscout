@@ -1,5 +1,6 @@
 // UI messages only. The original source catalogue and regulatory notices remain verbatim.
 const messages = {
+  "Accès pour inspection uniquement : statut interdit ou autorisation requise.": ["Inspection only: closed or permission required.", "Solo para inspección: prohibido o requiere permiso."],
   "Tous les atterrissages": ["All landings", "Todos los aterrizajes"],
   "Langue": [
     "Language",
