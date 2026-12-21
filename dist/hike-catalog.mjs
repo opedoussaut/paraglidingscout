@@ -17,8 +17,9 @@ export function avalancheGate(result,mode){
 }
 export const externalPoint=s=>s?.externalSource===true;
 export function includeSiteForMode(s,mode,conventionOnly){
+  if(s.kind&&s.kind!=='takeoff')return false;
   if(mode==='hike')return externalPoint(s)||hikeKnown(s);
-  return !externalPoint(s)&&(!conventionOnly||isActive(s));
+  return externalPoint(s)?s.sharedSource==='auvergne'&&!conventionOnly:(!conventionOnly||isActive(s));
 }
 const validCoord=(lat,lon)=>Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180;
 const limitText=(s,max=200)=>String(s??'').trim().slice(0,max);
@@ -51,6 +52,20 @@ export function sharedPyrenees(points){
     while(seen.has(qualified.suid))qualified.suid--;
     seen.add(qualified.suid);
     out.push({...qualified,sharedSource:'pyrenees',sourceUrl:PYRENEES_MAP,routes:p.routes});
+  }
+  return out;
+}
+export const SHARED_NAMES={pyrenees:'Vols Rando Pyrénées',jl:'Marche et Vol JL',auvergne:'Parapente & delta Auvergne'};
+export function sharedExtra(points){
+  const out=[],seen=new Set();
+  for(const p of points){
+    const source=SHARED_NAMES[p.source];if(!source)continue;
+    const qualified=qualifyImportedPoints([{name:p.names.join(' / '),latitude:p.latitude,longitude:p.longitude,altitude:p.altitude}],source)[0];
+    if(!qualified)continue;
+    qualified.suid=idFor(p.source+':'+p.kind+':'+locationKey(qualified));
+    while(seen.has(qualified.suid))qualified.suid--;
+    seen.add(qualified.suid);
+    out.push({...qualified,sharedSource:p.source,sourceUrl:p.source==='jl'?JL_MAP:null,kind:p.kind,routes:p.routes});
   }
   return out;
 }

@@ -1,5 +1,6 @@
 // UI messages only. The original source catalogue and regulatory notices remain verbatim.
 const messages = {
+  "Tous les atterrissages": ["All landings", "Todos los aterrizajes"],
   "Langue": [
     "Language",
     "Idioma"
@@ -1663,6 +1664,318 @@ const messages = {
   "Topo": [
     "Route description",
     "Descripción de ruta"
+  ],
+  "Pyrénées : 209 décollages candidats · Marche et Vol JL : 403 repères · Auvergne : 71 décollages et 62 atterrissages.": [
+    "Pyrenees: 209 candidate takeoffs · JL hike & fly: 403 points · Auvergne: 71 takeoffs and 62 landings.",
+    "Pirineos: 209 despegues candidatos · Hike & fly JL: 403 puntos · Auvernia: 71 despegues y 62 aterrizajes."
+  ],
+  " décollages candidats externes": [
+    " external candidate takeoffs",
+    " despegues candidatos externos"
+  ],
+  "Marche et Vol JL": [
+    "JL hike & fly",
+    "Hike & fly JL"
+  ],
+  "Parapente & delta Auvergne": [
+    "Auvergne paragliding & hang gliding",
+    "Parapente y ala delta Auvernia"
+  ],
+  "403 décollages candidats issus des calques de vol-rando. Les points mixtes delta et ULM non qualifiés sont exclus.": [
+    "403 candidate takeoffs from hike & fly layers. Unclassified mixed hang gliding and microlight points are excluded.",
+    "403 despegues candidatos de capas hike & fly. Se excluyen puntos mixtos de ala delta y ultraligeros sin clasificar."
+  ],
+  "71 décollages, 62 atterrissages, 29 balises et 23 webcams issus de la carte fournie ; données non vérifiées.": [
+    "71 takeoffs, 62 landings, 29 weather stations and 23 webcams from the supplied map; unverified data.",
+    "71 despegues, 62 aterrizajes, 29 estaciones meteorológicas y 23 webcams del mapa facilitado; datos sin verificar."
+  ],
+  "Retour aux sites": [
+    "Back to sites",
+    "Volver a sitios"
+  ],
+  "Décos proches": [
+    "Nearby takeoffs",
+    "Despegues cercanos"
+  ],
+  "Atterrissages": [
+    "Landings",
+    "Aterrizajes"
+  ],
+  "Atterrissage": [
+    "Landing",
+    "Aterrizaje"
+  ],
+  "Balises": [
+    "Weather stations",
+    "Estaciones"
+  ],
+  "Webcams": [
+    "Webcams",
+    "Webcams"
+  ],
+  "Thermiques": [
+    "Thermals",
+    "Térmicas"
+  ],
+  "Thermiques historiques": [
+    "Historical thermal hotspots",
+    "Térmicas históricas"
+  ],
+  "Importe un fichier KML/KMZ de hotspots dont tu peux utiliser les données. Ces repères historiques ne prédisent pas les ascendances du jour.": [
+    "Import a KML/KMZ hotspot file that you are authorised to use. Historical points do not predict today's lift.",
+    "Importa un archivo KML/KMZ de hotspots autorizado. Los puntos históricos no predicen las ascendencias del día."
+  ],
+  "Importer les hotspots": [
+    "Import hotspots",
+    "Importar hotspots"
+  ],
+  "Retirer mes hotspots": [
+    "Remove my hotspots",
+    "Quitar mis hotspots"
+  ],
+  "Aucune donnée thermique importée.": [
+    "No thermal data imported.",
+    "No hay datos térmicos importados."
+  ],
+  " hotspots historiques importés (privés).": [
+    " historical hotspots imported (private).",
+    " hotspots históricos importados (privados)."
+  ],
+  "Import des hotspots impossible.": [
+    "Unable to import hotspots.",
+    "No se pudieron importar los hotspots."
+  ],
+  "Hotspot historique, non prédictif": [
+    "Historical hotspot, not a forecast",
+    "Hotspot histórico, no predictivo"
+  ],
+  "Hotspot historique importé, pas une prévision de thermique.": [
+    "Imported historical hotspot, not a thermal forecast.",
+    "Hotspot histórico importado, no es una previsión de térmica."
+  ],
+  "Repère source Auvergne · état non vérifié": [
+    "Auvergne source point · status unverified",
+    "Punto de la fuente Auvernia · estado no verificado"
+  ],
+  "Ouvrir la source": [
+    "Open source",
+    "Abrir fuente"
+  ],
+  "Source externe non vérifiée": [
+    "Unverified external source",
+    "Fuente externa no verificada"
+  ],
+  "Accès GPS": [
+    "GPS access",
+    "Acceso GPS"
+  ],
+  "Météo": [
+    "Weather",
+    "Meteorología"
+  ],
+  "Vents & thermiques": [
+    "Wind & thermals",
+    "Viento y térmicas"
+  ],
+  "Topo & site": [
+    "Route & site",
+    "Ruta y sitio"
+  ],
+  "Vent autour du décollage": [
+    "Wind around takeoff",
+    "Viento alrededor del despegue"
+  ],
+  "Chargement du profil vertical…": [
+    "Loading vertical profile…",
+    "Cargando perfil vertical…"
+  ],
+  "Profil vertical indisponible.": [
+    "Vertical profile unavailable.",
+    "Perfil vertical no disponible."
+  ],
+  "Altitude estimée par le modèle : ": [
+    "Model-estimated altitude: ",
+    "Altitud estimada por el modelo: "
+  ],
+  "Niveaux de pression les plus proches au-dessous et au-dessus de l’altitude du déco. Les niveaux sous le relief peuvent être extrapolés ; ce ne sont pas des mesures locales.": [
+    "Nearest pressure levels below and above launch elevation. Levels below terrain may be extrapolated; these are not local measurements.",
+    "Niveles de presión más cercanos por debajo y por encima de la altitud del despegue. Los niveles bajo el relieve pueden estar extrapolados; no son mediciones locales."
+  ],
+  "Sous déco": [
+    "Below takeoff",
+    "Bajo despegue"
+  ],
+  "Déco · 10 m": [
+    "Takeoff · 10 m",
+    "Despegue · 10 m"
+  ],
+  "Au-dessus": [
+    "Above",
+    "Por encima"
+  ],
+  "Indices thermiques par heure": [
+    "Hourly convection indicators",
+    "Indicadores de convección por hora"
+  ],
+  "Rayonnement solaire, hauteur de couche limite (m au-dessus du sol) et CAPE. Indices de convection, pas un vario prédit ni une garantie de thermiques.": [
+    "Solar radiation, boundary layer height (metres above ground) and CAPE. Convection indicators, not predicted climb rates or guaranteed thermals.",
+    "Radiación solar, altura de capa límite (m sobre el suelo) y CAPE. Indicadores de convección, no son tasas de ascenso previstas ni garantizan térmicas."
+  ],
+  "Soleil W/m²": [
+    "Sun W/m²",
+    "Sol W/m²"
+  ],
+  "Couche limite m": [
+    "Boundary layer m",
+    "Capa límite m"
+  ],
+  "Temps de marche :": [
+    "Walking time:",
+    "Tiempo de marcha:"
+  ],
+  "Calque :": [
+    "Layer:",
+    "Capa:"
+  ],
+  "Ajouter un parking personnel": [
+    "Add personal parking",
+    "Añadir aparcamiento personal"
+  ],
+  "Atterrissages référencés proches": [
+    "Nearby referenced landings",
+    "Aterrizajes referenciados cercanos"
+  ],
+  "Aucun atterrissage référencé.": [
+    "No referenced landing.",
+    "No hay aterrizajes referenciados."
+  ],
+  "Aucun itinéraire pédestre fiable fourni par le réseau. Consulte le topo et n’utilise pas un tracé direct improvisé.": [
+    "No reliable walking route returned by the network. Consult the topo; do not improvise a straight-line route.",
+    "La red no ha devuelto una ruta a pie fiable. Consulta el topo; no improvises un trazado directo."
+  ],
+  "Aucun parking confirmé dans la source. Ajoute ton propre point GPS.": [
+    "No confirmed parking in the source. Add your own GPS point.",
+    "No hay aparcamiento confirmado en la fuente. Añade tu propio punto GPS."
+  ],
+  "Calcul de l’accès pédestre…": [
+    "Calculating walking approach…",
+    "Calculando acceso a pie…"
+  ],
+  "Calculer la marche": [
+    "Calculate walking route",
+    "Calcular ruta a pie"
+  ],
+  "Carte Auvergne · non vérifié": [
+    "Auvergne map · unverified",
+    "Mapa Auvernia · no verificado"
+  ],
+  "Choisir sur la carte": [
+    "Pick on map",
+    "Elegir en el mapa"
+  ],
+  "Clique sur le parking souhaité sur la carte.": [
+    "Click the chosen parking point on the map.",
+    "Pulsa el aparcamiento elegido en el mapa."
+  ],
+  "Enregistrer": [
+    "Save",
+    "Guardar"
+  ],
+  "Itinéraire IGN indicatif": [
+    "Indicative IGN route",
+    "Ruta IGN orientativa"
+  ],
+  "La proximité ne confirme pas l’association au décollage ni le droit d’atterrir.": [
+    "Proximity does not confirm association with the takeoff or permission to land.",
+    "La proximidad no confirma la asociación con el despegue ni el permiso de aterrizar."
+  ],
+  "Latitude, longitude": [
+    "Latitude, longitude",
+    "Latitud, longitud"
+  ],
+  "Le point de repère GPS du décollage :": [
+    "Takeoff GPS reference point:",
+    "Punto GPS de referencia del despegue:"
+  ],
+  "Parking Google Maps (source)": [
+    "Google Maps parking (source)",
+    "Aparcamiento Google Maps (fuente)"
+  ],
+  "Parking atterrissage": [
+    "Landing parking",
+    "Aparcamiento de aterrizaje"
+  ],
+  "Parking atterrissage personnel": [
+    "Personal landing parking",
+    "Aparcamiento personal de aterrizaje"
+  ],
+  "Parking départ randonnée": [
+    "Hike start parking",
+    "Aparcamiento de inicio de ruta"
+  ],
+  "Parking départ randonnée personnel": [
+    "Personal hike start parking",
+    "Aparcamiento personal de inicio de ruta"
+  ],
+  "Parkings & départ de randonnée": [
+    "Parking & hike start",
+    "Aparcamientos e inicio de ruta"
+  ],
+  "Préparer les accès": [
+    "Plan access",
+    "Preparar accesos"
+  ],
+  "Retirer ce parking": [
+    "Remove this parking",
+    "Quitar este aparcamiento"
+  ],
+  "Saisis une latitude et une longitude valides.": [
+    "Enter a valid latitude and longitude.",
+    "Introduce una latitud y longitud válidas."
+  ],
+  "Tracé réseau, pas un topo de montagne validé. Vérifie le relief, l’accès, les conditions et le risque d’avalanche.": [
+    "Network route, not a validated mountain topo. Check terrain, access, conditions and avalanche danger.",
+    "Ruta de red, no es un topo de montaña validado. Comprueba el relieve, el acceso, las condiciones y peligro de aludes."
+  ],
+  "Voir sur la carte": [
+    "View on map",
+    "Ver en el mapa"
+  ],
+  "Vérifie d’abord l’atterrissage, les accès routiers et le stationnement autorisé. Les coordonnées du terrain ne sont pas celles d’un parking.": [
+    "Check the landing, road access and permitted parking first. Landing coordinates are not parking coordinates.",
+    "Comprueba primero el aterrizaje, el acceso por carretera y el aparcamiento autorizado. Las coordenadas del terreno no son las de un aparcamiento."
+  ],
+  "À pied sur Google Maps": [
+    "Walking in Google Maps",
+    "A pie en Google Maps"
+  ],
+  "à vol d’oiseau": [
+    "straight-line",
+    "en línea recta"
+  ],
+  "Parking déclaré par la carte, usage à confirmer": [
+    "Map-reported parking, purpose to confirm",
+    "Aparcamiento declarado por el mapa, uso por confirmar"
+  ],
+  "Point personnel, non vérifié": [
+    "Personal point, unverified",
+    "Punto personal, no verificado"
+  ],
+  "Recherche des coordonnées GPS…": [
+    "Looking up GPS coordinates…",
+    "Buscando coordenadas GPS…"
+  ],
+  "Coordonnées du parking non confirmées.": [
+    "Parking coordinates not confirmed.",
+    "Coordenadas del aparcamiento no confirmadas."
+  ],
+  "<h4>Accès & terrains</h4>": [
+    "<h4>Access & sites</h4>",
+    "<h4>Acceso y zonas</h4>"
+  ],
+  "\" target=\"_blank\" rel=\"noopener\">Consulter la source</a>": [
+    "\" target=\"_blank\" rel=\"noopener\">Consult source</a>",
+    "\" target=\"_blank\" rel=\"noopener\">Consultar fuente</a>"
   ]
 };
 

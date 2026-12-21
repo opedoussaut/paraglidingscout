@@ -40,6 +40,17 @@ Site statique : framework « Other », racine du dépôt, répertoire de sortie 
 
 - En mode marche et vol, le masque des terrains conventionnés est désactivé ; les autres modes gardent le comportement initial. Les statuts et restrictions restent à vérifier.
 - Carte « Vols Rando en Parapente dans les Pyrénées », export KML fourni et republication autorisée le 21/12/2026 : 209 coordonnées distinctes, 211 accès conservés. Une paire de coordonnées peut représenter plusieurs approches. Le calque principal est seul utilisé, les couches thématiques répétant les données. Orientations, dénivelés, parkings et topos restent des déclarations de la source, non vérifiées. `scripts/import-hike-catalog.py` reproduit le catalogue à partir de l'export.
-- La carte Marche et Vol JL est liée ; son export reste nécessaire pour son intégration.
+- Carte « Marche et Vol JL & Aventures », export autorisé : 403 repères de vol-rando candidats. Les points mixtes delta/ULM non qualifiés ne sont pas assimilés à du parapente.
+- Carte « Parapente & delta en Auvergne » : 71 décollages candidats, 62 atterrissages, 29 balises et 23 webcams. Les calques sont classés par usage, les données restent externes non vérifiées. `scripts/import-extra-maps.py` reproduit le catalogue à partir des deux exports KMZ.
 - Import KML/KMZ personnel facultatif : stockage local, candidats non vérifiés, ne republie aucun fichier.
 - Neige et avalanche : liens vers Bivouak et bulletins officiels Météo-France, SLF et AEMET. Aucun risque régional ou local n'est calculé ; l'analyse météorologique de marche et vol ne produit pas de statut favorable lorsque le danger n'est pas évalué. Le bulletin officiel, le terrain et l'itinéraire entier doivent être examinés.
+
+
+## Préparation détaillée d’un site
+
+- La sélection d’un décollage active une vue centrée sur lui, avec les atterrissages référencés proches et les parkings dont les coordonnées sont disponibles. Les décollages alternatifs proches, les balises, les webcams et les thermiques sont des couches distinctes. Les liens GPS Google Maps et Waze utilisent des coordonnées de destination explicites. Un atterrissage n'est jamais assimilé à un parking.
+- Parking source : coordonnées explicites dans les liens Google Maps ; les liens courts du catalogue peuvent être résolus au moment de la consultation par la fonction Vercel `/api/parking` (liste de codes autorisés, aucune URL arbitraire, aucun suivi vers un autre hôte, délai borné). Si le fournisseur ne renvoie pas une destination précise, le lien original reste disponible. Les parkings personnels de départ et d'atterrissage sont enregistrés uniquement dans le navigateur.
+- Itinéraire pédestre indicatif calculé à la demande par la Géoplateforme IGN (si les deux points sont connus et le réseau retourne une géométrie cohérente). Pas de tracé inventé en cas de réponse indisponible. Le calcul ne constitue pas un topo ni une évaluation des risques de montagne ; vérifier les itinéraires et autorisations d'accès.
+- Profil vertical : données Open-Meteo à niveaux de pression, altitudes géopotentielles horaires comparées à l'altitude du décollage. Les niveaux sous le relief peuvent être extrapolés. Vent de surface à 10 m, radiation, hauteur de couche limite et CAPE présentés séparément ; aucune estimation garantie de vitesse ascendante.
+- Couche de hotspots thermiques : import local facultatif KML/KMZ de données que l'utilisateur est autorisé à employer ; pas de données historiques embarquées ni de prédiction de thermiques.
+- Navigation Google Maps et Waze : liens standards, sans clé API ni abonnement supplémentaire.
