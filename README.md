@@ -1,6 +1,6 @@
 # Paragliding Scout
 
-Assistant personnel météo parapente pour la France, avec trois modes : vol sur site, marche et vol, cross. Successeur d’AéroFrance.
+Assistant personnel météo parapente pour la France, l’Espagne et la Suisse, avec trois modes : vol sur site, marche et vol, cross. Successeur d’AéroFrance.
 
 ## Démarrer en local
 
@@ -28,7 +28,7 @@ La branche `aerofrance-original` conserve le code original à l'identique. La co
 
 ## Langues et carte
 
-L'interface, les critères, les résultats météo et la méthode sont disponibles en français, anglais et espagnol. Sélectionner la voile aux couleurs de la langue dans l'en-tête (ou `?lang=fr`, `?lang=en`, `?lang=es`) ; la langue est mémorisée dans le navigateur. Un changement de langue recharge la page ; les favoris restent disponibles. Les dénominations locales et les textes officiels FFVL restent dans la langue source. Le catalogue reste limité à la France.
+L'interface, les critères, les résultats météo et la méthode sont disponibles en français, anglais et espagnol. Sélectionner la voile aux couleurs de la langue dans l'en-tête (ou `?lang=fr`, `?lang=en`, `?lang=es`) ; la langue est mémorisée dans le navigateur. Un changement de langue recharge la page ; les favoris restent disponibles. Les dénominations locales et les textes officiels FFVL restent dans la langue source. Le catalogue couvre la France, l’Espagne et la Suisse sans garantie d’exhaustivité.
 
 Les pictogrammes de parapente sont sélectionnables à la souris ou au clavier ; leur couleur représente le statut de présélection. Une sélection affiche le détail du décollage et met son marqueur en évidence.
 
@@ -38,7 +38,7 @@ Site statique : framework « Other », racine du dépôt, répertoire de sortie 
 
 ## Marche & vol
 
-- En mode marche et vol, le masque des terrains conventionnés est désactivé ; les autres modes gardent le comportement initial. Les statuts et restrictions restent à vérifier.
+- Tous les terrains référencés restent visibles par défaut ; le filtre FFVL actif conventionné est facultatif et désactivé en marche et vol. Les statuts et restrictions restent à vérifier.
 - Carte « Vols Rando en Parapente dans les Pyrénées », export KML fourni et republication autorisée le 21/12/2026 : 209 coordonnées distinctes, 211 accès conservés. Une paire de coordonnées peut représenter plusieurs approches. Le calque principal est seul utilisé, les couches thématiques répétant les données. Orientations, dénivelés, parkings et topos restent des déclarations de la source, non vérifiées. `scripts/import-hike-catalog.py` reproduit le catalogue à partir de l'export.
 - Carte « Marche et Vol JL & Aventures », export autorisé : 403 repères de vol-rando candidats. Les points mixtes delta/ULM non qualifiés ne sont pas assimilés à du parapente.
 - Carte « Parapente & delta en Auvergne » : 71 décollages candidats, 62 atterrissages, 29 balises et 23 webcams. Les calques sont classés par usage, les données restent externes non vérifiées. `scripts/import-extra-maps.py` reproduit le catalogue à partir des deux exports KMZ.
@@ -54,3 +54,12 @@ Site statique : framework « Other », racine du dépôt, répertoire de sortie 
 - Profil vertical : données Open-Meteo à niveaux de pression, altitudes géopotentielles horaires comparées à l'altitude du décollage. Les niveaux sous le relief peuvent être extrapolés. Vent de surface à 10 m, radiation, hauteur de couche limite et CAPE présentés séparément ; aucune estimation garantie de vitesse ascendante.
 - Couche de hotspots thermiques : import local facultatif KML/KMZ de données que l'utilisateur est autorisé à employer ; pas de données historiques embarquées ni de prédiction de thermiques.
 - Navigation Google Maps et Waze : liens standards, sans clé API ni abonnement supplémentaire.
+
+## Catalogue multisource et thermiques (mise à jour 21/12/2026)
+
+- OpenStreetMap : instantané séparé ODbL 1.0, © OpenStreetMap contributors, https://www.openstreetmap.org/copyright. Requêtes Overpass France, Espagne, Suisse avec `free_flying:site=takeoff/landing` ; les points explicitement incompatibles parapente sont exclus. Les autres points sans confirmation spécifique sont des candidats contributifs, non autorisés par défaut. Les coordonnées de surfaces sont des centres Overpass, à vérifier. `scripts/import-osm-catalog.py` reproduit le catalogue à partir des réponses JSON. Source OSM brute distincte de la FFVL et des cartes autorisées.
+- Rapprochement à l’affichage, rôle et pays identiques, proximité ≤30 m ou ≤150 m avec nom compatible ; directions contradictoires non fusionnées. Identifiants et restrictions FFVL conservés, sources et itinéraires documentés conservés. Une proximité n’établit pas une association de terrains. Les rapprochements restent indicatifs et peuvent laisser des doublons.
+- Pays des cartes personnelles estimés à partir de Natural Earth 1:10m Admin 0 (domaine public, https://www.naturalearthdata.com/), pas des limites de navigation précises. Massifs géographiques indicatifs (règles régionales grossières).
+- Carte de vol Arbas fournie par Olivier, republication autorisée le 21/12/2026 : 15 zones de déclenchement, 2 zones d’appui et 1 zone de protection historique, 4 décollages et un atterrissage. Description originale attribuée au Club Profil : https://sites.google.com/site/clubprofil/sites-de-vols/carte-de-vol-arbas. Ce n’est ni une donnée de restriction actuelle ni une consigne de vol ; les parcours historiques ne sont pas publiés comme des routes. Association à l’atterrissage Arbas signalée par le club. Script d’extraction `scripts/import-arbas.py`.
+- KK7 Paragliding Thermal Maps, M. von Känel, CC BY-NC-SA 4.0, application non commerciale : tuiles directes TMS à la demande uniquement, paramètre `src` = domaine, referrer normal, aucune mise en cache serveur ni prélecture en masse ; zoom natif 12. Saison et heure depuis le lever du soleil, fenêtres qui se recouvrent. Aucune prévision réelle d’ascendance, aucune probabilité valable quelles que soient les conditions, aucun routage de vol. Si passage à un usage commercial, accord distinct obligatoire. https://thermal.kk7.ch/#dev
+- Paragliding Community : lien d’étude externe (pas d’import de données ni d’intégration de navigation). Import de KML/KMZ personnel : points et surfaces non classés, stockage navigateur uniquement ; pas de conversion arbitraire de polygones de protection en thermiques.

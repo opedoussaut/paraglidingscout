@@ -36,7 +36,7 @@ export function directionLinks(point){
 export function nearestLandingPoints(site,landings,distance,limit=5){
   if(!validPoint(site))return [];
   return landings.filter(p=>validPoint(p)).map(p=>({point:p,distanceKm:distance(site,p)}))
-    .filter(x=>Number.isFinite(x.distanceKm)).sort((a,b)=>a.distanceKm-b.distanceKm).slice(0,limit);
+    .filter(x=>Number.isFinite(x.distanceKm)).sort((a,b)=>Number((site.linkedLandingIds||[]).includes(b.point.suid))-Number((site.linkedLandingIds||[]).includes(a.point.suid))||a.distanceKm-b.distanceKm).slice(0,limit);
 }
 export function validPersonalParkings(value){
   if(!value||typeof value!=='object'||Array.isArray(value))return {};
